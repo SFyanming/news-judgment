@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>换Key快速通道 · 照妖镜</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff7ee;color:#2b1a12;min-height:100vh;padding:16px 14px 40px}
+.wrap{max-width:520px;margin:0 auto}
+header{text-align:center;padding:18px 0 14px}
+header .logo{font-size:34px}
+h1{font-size:20px;color:#c22a0e;font-weight:800;letter-spacing:1px}
+.sub{font-size:12px;color:#8a6a55;margin-top:4px}
+.card{background:#fff;border:1px solid #f3ddc8;border-radius:14px;padding:16px 14px;margin-bottom:14px;box-shadow:0 2px 10px rgba(194,42,14,.06)}
+.card h2{font-size:14px;color:#c22a0e;margin-bottom:10px;font-weight:700}
+.status{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:#fdf3e7;border-radius:10px;padding:8px 10px}
+.st .k{font-size:11px;color:#8a6a55}
+.st .v{font-size:14px;font-weight:700;color:#2b1a12;margin-top:2px;word-break:break-all}
+.v.ok{color:#0a8f4d}.v.bad{color:#c22a0e}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px;color:#5a3a28}
+input[type=password],input[type=text],textarea{width:100%;border:1.5px solid #e8cba8;border-radius:10px;padding:11px 12px;font-size:15px;background:#fffdf8;color:#2b1a12}
+input:focus,textarea:focus{outline:none;border-color:#e23a0e}
+textarea{height:74px;resize:vertical;font-family:Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+.hint{font-size:11.5px;color:#a08066;margin-top:5px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font-size:12px;padding:6px 12px;border-radius:999px;border:1.5px solid #e23a0e;color:#c22a0e;background:#fff;cursor:pointer}
+.chip.on{background:#e23a0e;color:#fff}
+details{margin-top:10px}
+summary{font-size:13px;color:#8a6a55;cursor:pointer;font-weight:600}
+.btn{width:100%;border:none;border-radius:12px;padding:14px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(135deg,#e23a0e,#ff6a00);margin-top:16px;cursor:pointer;letter-spacing:2px;box-shadow:0 4px 14px rgba(226,58,14,.35)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6}
+.msg{margin-top:14px;padding:12px;border-radius:10px;font-size:13.5px;line-height:1.7;display:none;word-break:break-all}
+.msg.ok{display:block;background:#e8f7ee;color:#0a6b3d;border:1px solid #bfe6cd}
+.msg.err{display:block;background:#fdecea;color:#a5220a;border:1px solid #f5c6bd}
+.steps{font-size:12.5px;color:#6b4a35;line-height:2}
+.steps b{color:#c22a0e}
+footer{text-align:center;font-size:11px;color:#b89a82;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🔑</div>
+    <h1>换 Key 快速通道</h1>
+    <div class="sub">照妖镜分析引擎 · 仅供管理员使用</div>
+  </header>
+
+  <div class="card">
+    <h2>📊 当前服务状态</h2>
+    <div class="status" id="status">加载中…</div>
+  </div>
+
+  <div class="card">
+    <h2>🔑 更换模型 Key</h2>
+    <label>管理密码</label>
+    <input type="password" id="pwd" placeholder="输入管理密码">
+    <label>新的 API Key</label>
+    <textarea id="key" placeholder="粘贴新 Key（智谱为 id.secret 格式）"></textarea>
+    <div class="hint">智谱获取路径：<b>open.bigmodel.cn</b> → 右上角头像 → API密钥 → 新建并复制</div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-u="https://open.bigmodel.cn/api/paas/v4" data-m="glm-4.6v-flash">智谱（默认）</button>
+      <button class="chip" data-u="https://api.siliconflow.cn/v1" data-m="">硅基流动</button>
+      <button class="chip" data-u="https://dashscope.aliyuncs.com/compatible-mode/v1" data-m="">阿里百炼</button>
+    </div>
+    <details>
+      <summary>高级选填：接口地址 / 模型名（换平台时才用）</summary>
+      <label>接口地址 Base URL</label>
+      <input type="text" id="burl" value="https://open.bigmodel.cn/api/paas/v4" placeholder="https://...">
+      <label>模型名</label>
+      <input type="text" id="mdl" value="glm-4.6v-flash" placeholder="如 glm-4.6v-flash / qwen-vl-plus">
+      <div class="hint">留空则保持当前值不动；模型名以各平台模型广场为准。只换智谱新 Key 时，这里什么都不用改。</div>
+    </details>
+    <button class="btn" id="go">确 认 更 换</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧭 到期应对三步走</h2>
+    <div class="steps">
+      <b>① 到期先测：</b>在「新闻照妖镜」随便发一条诊断，通着就不用动<br>
+      <b>② 换新 Key：</b>新账号注册好 → 生成 Key → 本页粘贴 → 点确认更换，即时生效<br>
+      <b>③ 平台备份：</b>智谱不行就换硅基流动/阿里百炼，点上方平台按钮自动填好地址
+    </div>
+  </div>
+
+  <footer>彦擎盛势 · 科技定龙 | 本页已禁止搜索引擎收录</footer>
+</div>
+<script>
+var baseUrl="/radar/api";
+var $=function(id){return document.getElementById(id)};
+function show(cls,txt){var m=$("msg");m.className="msg "+cls;m.textContent=txt}
+function loadHealth(){
+  fetch(baseUrl+"/health").then(function(r){return r.json()}).then(function(d){
+    $("status").innerHTML=
+      '<div class="st"><div class="k">一键诊断</div><div class="v '+(d.ready?"ok":"bad")+'">'+(d.ready?"✅ 正常":"❌ Key 失效")+'</div></div>'+
+      '<div class="st"><div class="k">主模型</div><div class="v">'+d.model+'</div></div>'+
+      '<div class="st"><div class="k">付费兜底</div><div class="v">'+(d.paid_allowed?d.fallback:d.fallback+"(已熔断)")+'</div></div>'+
+      '<div class="st"><div class="k">本月兜底花费 / 预算</div><div class="v">¥'+d.month_cost+' / ¥'+d.budget+'</div></div>';
+  }).catch(function(){$("status").innerHTML='<div class="st"><div class="k">状态</div><div class="v bad">接口 unreachable</div></div>'});
+}
+var chips=document.querySelectorAll(".chip");
+chips.forEach(function(c){c.addEventListener("click",function(){
+  chips.forEach(function(x){x.classList.remove("on")});c.classList.add("on");
+  $("burl").value=c.dataset.u;$("mdl").value=c.dataset.m;
+})});
+$("go").addEventListener("click",function(){
+  var pwd=$("pwd").value,key=$("key").value.trim(),bu=$("burl").value.trim(),md=$("mdl").value.trim();
+  if(!pwd){return show("err","请输入管理密码")}
+  if(!key&&!bu&&!md){return show("err","没有要改的内容")}
+  var body={password:pwd};
+  if(key)body.api_key=key;
+  if(bu)body.base_url=bu;
+  if(md)body.model=md;
+  var b=$("go");b.disabled=true;b.textContent="更换中…";
+  fetch(baseUrl+"/admin/key",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+  .then(function(r){return r.json()}).then(function(d){
+    b.disabled=false;b.textContent="确 认 更 换";
+    if(d.ok){
+      $("key").value="";$("pwd").value="";
+      show("ok","✅ 更换成功，即时生效（服务重启后也保持）。当前模型：" + d.model + "｜配置已落盘：" + (d.persisted?"是":"否(仅本次生效)") + "。请回到照妖镜页面实测一条诊断确认通着。");
+      loadHealth();
+    }else{show("err","❌ "+(d.error||"未知错误"))}
+  }).catch(function(e){b.disabled=false;b.textContent="确 认 更 换";show("err","❌ 网络错误："+e)});
+});
+loadHealth();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[Unit]
+Description=新闻照妖镜分析后端 (Analyzer)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/mirror
+EnvironmentFile=/opt/mirror/mirror.env
+ExecStart=/usr/bin/python3 /opt/mirror/app.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
