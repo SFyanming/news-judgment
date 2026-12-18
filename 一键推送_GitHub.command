@@ -63,11 +63,13 @@ if [ $RC -eq 0 ]; then
   echo "✅ 推送成功！去 https://github.com/${OWNER}/${REPO} 刷新查看"
   echo "   （Token 仅用于本次推送，未保存到本机任何文件）"
 else
-  echo "❌ 推送失败。请检查："
-  echo "  1) Token 是否复制完整（ghp_ 开头，无空格）"
-  echo "  2) Token 生成时是否勾选 repo 权限"
-  echo "  3) Token 是否属于 $OWNER 账号"
-  echo "  4) 分支名是否为 main（本脚本固定推 main）"
+  echo "❌ 推送失败。请按顺序检查："
+  echo "  1) 是否已在 github.com/new 创建私有仓库 $REPO（不勾 README/.gitignore/license）"
+  echo "     —— 若报 'Repository not found'，九成是这一步没做"
+  echo "  2) Token 是否属于 $OWNER 账号（生成 Token 时登录的账号）"
+  echo "  3) Token 生成时是否勾选 repo 权限（Classic token）"
+  echo "  4) Token 是否复制完整（ghp_ 开头，无空格）"
+  echo "  5) 分支名是否为 main（本脚本固定推 main）"
   echo "  （改动已提交在本地，修正后重跑本脚本即可）"
 fi
 echo
