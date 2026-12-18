@@ -1,11 +1,11 @@
 # GitHub 上传 / 更新指南
 
-仓库：`SFYanming/news-judgment`（私有）
+仓库：`SFYanming/news-judgment`（公开 · 供学员下载）
 
 ## 一、首次创建仓库并推送
 
 1. 打开 https://github.com/new ，登录你的账号。
-2. 仓库名填 `news-judgment`，选 **Private（私有）**。
+2. 仓库名填 `news-judgment`，选 **Public（公开 / 民众）**，方便学员直接下载。
 3. **不要**勾选 "Add a README" / ".gitignore" / license（本地已有，避免冲突）。
 4. 点 Create repository。
 
@@ -38,7 +38,7 @@ git clone https://github.com/SFYanming/news-judgment.git
 cd news-judgment
 ```
 
-私有仓库需要登录 GitHub 才能 clone。
+公开仓库无需登录即可 clone，学员可直接下载或 `git clone`。
 
 ## 四、本地跑起来（无需服务器）
 
@@ -46,7 +46,7 @@ cd news-judgment
 
 ## 五、安全提醒
 
-- 本仓库是**私有**的，源码和服务器地址不会公开。
-- 真实 API Key / 管理密码**不要提交**，只走环境变量或 `mirror.env`（已在 `.gitignore` 中排除）。
+- 本仓库是**公开**的，源码对所有人可见。已确认无真实密钥、无服务器公网 IP；`yanming.site` 是学员访问入口，属正常公开信息。
+- **重要**：真实 API Key / 管理密码**永远不要提交**，只走环境变量或 `mirror.env`（已在 `.gitignore` 中排除）。公开仓库一旦误传密钥，会被搜索引擎和爬虫抓走，请务必谨慎。
 - 若 Token 曾在聊天或截图里明文出现，请立即去 GitHub settings/tokens 点 Revoke 重新生成。
 - 若推送脚本里的 `OWNER` 不是你的 GitHub 用户名（脚本第 8 行），改成你自己的再运行。
